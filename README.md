@@ -23,6 +23,10 @@ pnpm comprobar   # secretos, tipos, estilo y pruebas
 pnpm pantalla    # recorrido completo con el teclado en un navegador
 ```
 
+## Despliegue
+
+Cada subida a `main` la publica Cloudflare Workers Builds en `riesgo-ia.rubenantolin.com`, con `pnpm build` como compilación y `npx wrangler deploy` como despliegue. El Worker debe llamarse `risk-ai`, igual que en `wrangler.jsonc`.
+
 ## Estructura
 
 ```
