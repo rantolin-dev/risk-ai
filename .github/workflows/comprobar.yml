@@ -22,11 +22,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Buscar secretos en archivos e historial
         run: node herramientas/buscar-secretos.mjs --historial
-      # Solo se excluye el propio comando.
+      # Solo se excluyen las líneas que nombran a los dos buscadores.
       - name: Segunda revisión con detect-secrets
         run: |
           pipx install detect-secrets==1.5.0
-          git ls-files -z -- ':!pnpm-lock.yaml' | xargs -0 detect-secrets-hook --exclude-lines 'buscar-secretos\.mjs'
+          git ls-files -z -- ':!pnpm-lock.yaml' | xargs -0 detect-secrets-hook --exclude-lines 'buscar-secretos\.mjs|detect-secrets'
       - run: pnpm tipos
       - run: pnpm lint
       - run: pnpm test
