@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+
+# Prettier alargaría cada regla a varias líneas.
+src/interfaz/estilos.css
+public/

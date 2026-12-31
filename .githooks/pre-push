@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lo que se sube a un repositorio público ya no se puede retirar: se revisa antes.
+exec node herramientas/buscar-secretos.mjs --historial

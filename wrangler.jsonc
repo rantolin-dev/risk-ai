@@ -1,0 +1,8 @@
+{
+  "name": "riesgo-ia",
+  "compatibility_date": "2026-12-27",
+  // Versión de prueba: solo con enlace y fuera de los buscadores (ver public/_headers).
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" },
+}

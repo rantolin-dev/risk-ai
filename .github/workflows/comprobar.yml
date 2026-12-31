@@ -1,0 +1,35 @@
+name: Comprobar
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@12.26.0
+      - run: pnpm install --frozen-lockfile
+      - name: Buscar secretos en archivos e historial
+        run: node herramientas/buscar-secretos.mjs --historial
+      # Solo se excluye el propio comando.
+      - name: Segunda revisión con detect-secrets
+        run: |
+          pipx install detect-secrets==1.5.0
+          git ls-files -z -- ':!pnpm-lock.yaml' | xargs -0 detect-secrets-hook --exclude-lines 'buscar-secretos\.mjs'
+      - run: pnpm tipos
+      - run: pnpm lint
+      - run: pnpm test
+      - run: npx playwright install --with-deps chromium
+      - name: Recorrer la calculadora con el teclado
+        run: pnpm pantalla
