@@ -1,7 +1,6 @@
 {
   "name": "risk-ai",
   "compatibility_date": "2026-12-27",
-  // Fuera de los buscadores hasta que se dé por buena (ver public/_headers).
   "routes": [{ "pattern": "riesgo-ia.rubenantolin.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
